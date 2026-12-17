@@ -50,7 +50,7 @@ for pr in PROJEKTE:
     liste['aufnahmen'] = [d for d in liste['aufnahmen'] if (ordner / 'aufnahmen' / d).exists() and not flach(d)]
     eigene = sorted((W / '_cg-eigene').glob('*.jpg')) if pr['id'] == 'cat-and-gun' else []
     gruppen = [
-        ('Website am Rechner', 'rechner', sorted(f for f in liste['aufnahmen'] if f.startswith('rechner')), 'aufnahmen', 3),
+        ('Website am Rechner', 'rechner', sorted((f for f in liste['aufnahmen'] if f.startswith('rechner')), key=lambda f: ('-start-' not in f, f)), 'aufnahmen', 3),
         ('Website am Handy', 'handy', sorted(f for f in liste['aufnahmen'] if f.startswith('handy')), 'aufnahmen', 6),
         ('Fotos der Website', 'foto', sorted(liste['bilder']), 'bilder', 4),
     ]
