@@ -24,7 +24,7 @@ body{background:var(--nacht);color:var(--creme);font:16px/1.55 var(--sans);-webk
 a{color:inherit;text-decoration:none}
 .anker-bg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0}
 .anker-bg img{width:min(78vw,860px);opacity:.045}
-main,header.kopf,nav.leiste{position:relative;z-index:1}
+main,header.kopf{position:relative;z-index:1}
 .innen{max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
 .mono{font:13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--taupe)}
 header.kopf{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,88px)}
@@ -32,7 +32,7 @@ header.kopf{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,88px)}
 .marke img{width:30px;height:auto}
 .kopf h1{font:600 clamp(64px,10.4vw,156px)/1.08 var(--titel);text-transform:uppercase;letter-spacing:-.005em;color:var(--papier);margin-top:clamp(56px,8vw,120px)}
 .kopf p.satz{font-size:clamp(17px,1.5vw,21px);max-width:46ch;margin-top:26px;color:var(--creme)}
-nav.leiste{position:sticky;top:0;background:rgba(17,20,33,.94);border-block:1px solid rgba(235,219,206,.14)}
+nav.leiste{position:sticky;top:0;z-index:10;background:rgba(17,20,33,.94);border-block:1px solid rgba(235,219,206,.14)}
 nav.leiste .innen{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:12px}
 nav.leiste .innen::-webkit-scrollbar{display:none}
 nav.leiste a{flex:none;font:13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:11px 16px;border-radius:99px;color:var(--creme);border:1px solid rgba(235,219,206,.18)}
@@ -54,19 +54,15 @@ nav.leiste a:hover,nav.leiste a.an{background:var(--creme);color:var(--nacht)}
 .knopf:hover{transform:translateY(-2px)}
 .gr{margin-top:clamp(30px,3.4vw,48px)}
 .gr h3{display:flex;align-items:baseline;gap:12px;font:500 clamp(22px,2vw,28px)/1 var(--titel);text-transform:uppercase;letter-spacing:.02em;color:var(--papier);margin-bottom:16px}
-.raster{display:grid;gap:12px}
-.raster--rechner{grid-template-columns:repeat(3,1fr)}
-.raster--handy{grid-template-columns:repeat(6,1fr)}
-.raster--foto{grid-template-columns:repeat(4,1fr)}
+.raster{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.raster .k{flex:1 1 240px;height:260px}
+.raster.gesetzt .k{flex-shrink:0;flex-basis:auto}
 .k{position:relative;display:block;border-radius:16px;overflow:hidden;background:#1a1d2d;box-shadow:inset 0 0 0 1px rgba(235,219,206,.1)}
 .k img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--e1)}
 .k:hover img{transform:scale(1.03)}
-.k--rechner{aspect-ratio:4/3}
-.k--handy{aspect-ratio:9/16}
-.k--rechner,.k--handy{background:linear-gradient(180deg,#1d2033,#161929);padding:14px}
+.k--rechner,.k--handy{background:linear-gradient(180deg,#1d2033,#161929);padding:12px}
 .k--rechner img,.k--handy img{object-fit:contain}
 .k--rechner:hover img,.k--handy:hover img{transform:scale(1.02)}
-.k--foto{aspect-ratio:1}
 .schwebt{opacity:0;transform:translateY(28px)}
 .k.schwebt{transform:scale(.94)}
 .schwebt.da{opacity:1;transform:none;transition:opacity .7s var(--e1),transform .9s var(--e1)}
@@ -82,12 +78,8 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
 .rund{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:18px;background:linear-gradient(180deg,#2c3049,#1d2033);color:var(--creme);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(235,219,206,.16)}
 @media (max-width:900px){
   .pr__kopf{grid-template-columns:1fr}.pr__knoepfe{justify-items:start}
-  .raster--rechner{grid-template-columns:repeat(2,1fr)}
-  .raster--handy{grid-template-columns:repeat(3,1fr)}
-  .raster--foto{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:520px){
-  .raster--rechner{grid-template-columns:1fr}
   .raster{gap:8px}.k{border-radius:12px}
   footer .innen{flex-direction:column}
 }
@@ -191,22 +183,26 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
 </div>
 <script>
 (function(){
-  // volle Reihen: Rest der letzten Reihe auf die letzten Kacheln verteilen
+  // volle Reihen: jedes Bild in seinem eigenen Format, jede Reihe genau so breit wie die Fläche
+  var ART={rechner:{h:[300,230,180],min:.4,max:3,p:24},handy:{h:[400,320,240],min:.2,max:.9,p:24},foto:{h:[280,220,160],min:.6,max:2.2,p:0}};
   function fuellen(){
     document.querySelectorAll('.raster').forEach(function(r){
-      var k=[].slice.call(r.children);
-      k.forEach(function(x){x.style.gridColumn='';x.style.aspectRatio='';x.classList.remove('breit')});
-      var sp=getComputedStyle(r).gridTemplateColumns.split(' ').length;
-      var rest=k.length%sp; if(!rest||k.length<sp&&false)return;
-      var frei=sp-rest, letzte=k.slice(k.length-rest);
-      // freie Spalten von hinten auf die letzten Kacheln verteilen
-      var i=letzte.length-1, extra=new Array(letzte.length).fill(0);
-      while(frei>0){extra[i]++;frei--;i=i>0?i-1:letzte.length-1}
-      var basis=r.classList.contains('raster--rechner')?4/3:r.classList.contains('raster--handy')?9/16:1;
-      letzte.forEach(function(x,j){if(extra[j]){var s=1+extra[j];x.style.gridColumn='span '+s;var g=parseFloat(getComputedStyle(r).columnGap)||0,cw=(r.clientWidth-(sp-1)*g)/sp;x.style.aspectRatio=String((s*cw+(s-1)*g)/(cw/basis));x.classList.add('breit')}});
+      var art=(r.className.match(/raster--(\w+)/)||[])[1], c=ART[art]; if(!c)return;
+      var W=r.getBoundingClientRect().width-1, g=parseFloat(getComputedStyle(r).columnGap)||0;
+      var H=W>=1000?c.h[0]:W>=600?c.h[1]:c.h[2];
+      var k=[].slice.call(r.children), a=k.map(function(x){var v=(+x.dataset.w||4)/(+x.dataset.h||3);return Math.min(c.max,Math.max(c.min,v))});
+      var reihen=[],cur=[],sum=0;
+      var P=c.p;function breite(n,s,h){return s*(h-P)+P*n+g*(n-1)}
+      a.forEach(function(v,i){cur.push(i);sum+=v;if(breite(cur.length,sum,H)>=W){reihen.push(cur);cur=[];sum=0}});
+      if(cur.length){if(reihen.length&&breite(cur.length,sum,H)<.7*W){reihen[reihen.length-1]=reihen[reihen.length-1].concat(cur)}else reihen.push(cur)}
+      reihen.forEach(function(rh){
+        var s=rh.reduce(function(t,i){return t+a[i]},0), frei=W-g*(rh.length-1), hv=(frei-P*rh.length)/s+P, h=Math.min(hv,H*2.2), rest=frei;
+        rh.forEach(function(i,j){var voll=h===hv,w=j<rh.length-1||!voll?a[i]*(h-P)+P:rest;rest-=w;k[i].style.width=w.toFixed(2)+'px';k[i].style.height=h.toFixed(2)+'px';k[i].style.flexGrow=(voll&&j===rh.length-1)?'1':'0'});
+      });
+      r.classList.add('gesetzt');
     });
   }
-  fuellen(); addEventListener('resize',function(){clearTimeout(fuellen.t);fuellen.t=setTimeout(fuellen,120)});
+  fuellen(); addEventListener('load',fuellen); addEventListener('resize',function(){clearTimeout(fuellen.t);fuellen.t=setTimeout(fuellen,120)});
   // reinschweben: alles unterhalb des ersten Bildschirms kommt beim Scrollen von unten herein
   var teile=[].slice.call(document.querySelectorAll('.pr__kopf,.gr h3,.k'));
   var sw=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var el=x.target;var i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(el.classList.contains('k')?Math.min(i%6,5)*60:0)+'ms';el.classList.add('da');sw.unobserve(el)}})},{rootMargin:'0px 0px -6% 0px'});
