@@ -22,9 +22,11 @@ def vorschau(quelle: Path, ziel: Path, breite: int):
         return
     ziel.parent.mkdir(parents=True, exist_ok=True)
     tmp = ziel.with_suffix('.tmp.jpg')
-    subprocess.run(['sips', '-Z', str(breite), str(quelle), '--out', str(tmp)], capture_output=True)
-    subprocess.run(['cwebp', '-quiet', '-q', '78', str(tmp), '-o', str(ziel)], capture_output=True)
+    subprocess.run(['sips', '-Z', str(breite), str(quelle), '--out', str(tmp)], capture_output=True, check=True)
+    subprocess.run(['cwebp', '-quiet', '-q', '78', str(tmp), '-o', str(ziel)], capture_output=True, check=True)
     tmp.unlink(missing_ok=True)
+    if not ziel.exists() or ziel.stat().st_size == 0:
+        raise SystemExit(f'Vorschau fehlt: {ziel}')
 
 def masse(p: Path):
     o = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(p)], capture_output=True, text=True).stdout
@@ -39,15 +41,18 @@ leiste = []
 gesamt = 0
 for pr in PROJEKTE:
     ordner = W / pr['id']
-    if not ordner.exists():
-        continue
+    if not (ordner / 'liste.json').exists():
+        raise SystemExit(f'Projekt fehlt: {ordner}')
     liste = json.loads((ordner / 'liste.json').read_text())
     # eigene Fotos von The Cat & Gun dazu
     # ganz flache Streifen (schmale Leisten) weglassen
     def flach(d):
         w, h = masse(ordner / 'aufnahmen' / d)
         return h / w < 0.16
-    liste['aufnahmen'] = [d for d in liste['aufnahmen'] if (ordner / 'aufnahmen' / d).exists() and not flach(d)]
+    fehlt = [d for d in liste['aufnahmen'] if not (ordner / 'aufnahmen' / d).exists()] + [d for d in liste['bilder'] if not (ordner / 'bilder' / d).exists()]
+    if fehlt:
+        raise SystemExit(f"{pr['id']}: Dateien fehlen: {fehlt[:5]}")
+    liste['aufnahmen'] = [d for d in liste['aufnahmen'] if not flach(d)]
     eigene = sorted((W / '_cg-eigene').glob('*.jpg')) if pr['id'] == 'cat-and-gun' else []
     gruppen = [
         ('Website am Rechner', 'rechner', sorted((f for f in liste['aufnahmen'] if f.startswith('rechner')), key=lambda f: ('-start-' not in f, f)), 'aufnahmen', 3),
@@ -59,11 +64,13 @@ for pr in PROJEKTE:
     # ZIP je Projekt
     zp = W / '_zip' / f"{pr['id']}.zip"
     zp.parent.mkdir(exist_ok=True)
-    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
+    zt = zp.with_suffix('.tmp.zip')
+    with zipfile.ZipFile(zt, 'w', zipfile.ZIP_STORED) as z:
         for titel, art, dateien, unter, _ in gruppen:
             for d in dateien:
                 q = (ordner / unter / d).resolve()
                 z.write(q, f"{pr['id']}/{titel}/{d}")
+    zt.replace(zp)
     groesse = zp.stat().st_size
     anzahl = sum(len(g[2]) for g in gruppen)
     gesamt += anzahl
