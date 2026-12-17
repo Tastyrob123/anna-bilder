@@ -130,7 +130,7 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
       var i=letzte.length-1, extra=new Array(letzte.length).fill(0);
       while(frei>0){extra[i]++;frei--;i=i>0?i-1:letzte.length-1}
       var basis=r.classList.contains('raster--rechner')?4/3:r.classList.contains('raster--handy')?9/16:1;
-      letzte.forEach(function(x,j){if(extra[j]){var s=1+extra[j];x.style.gridColumn='span '+s;x.style.aspectRatio=String(basis*s);x.classList.add('breit')}});
+      letzte.forEach(function(x,j){if(extra[j]){var s=1+extra[j];x.style.gridColumn='span '+s;var g=parseFloat(getComputedStyle(r).columnGap)||0,cw=(r.clientWidth-(sp-1)*g)/sp;x.style.aspectRatio=String((s*cw+(s-1)*g)/(cw/basis));x.classList.add('breit')}});
     });
   }
   fuellen(); addEventListener('resize',function(){clearTimeout(fuellen.t);fuellen.t=setTimeout(fuellen,120)});
