@@ -205,6 +205,7 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
       r.classList.add('gesetzt');
     });
   }
+  document.addEventListener('error',function(e){var i=e.target;if(i.tagName!=='IMG')return;var n=+(i.dataset.neu||0);if(n>=4)return;i.dataset.neu=n+1;var q=i.getAttribute('src').split('?')[0];setTimeout(function(){i.src=q+'?neu='+(n+1)+'-'+Date.now()},800*(n+1))},true);
   fuellen(); addEventListener('load',fuellen); addEventListener('resize',function(){clearTimeout(fuellen.t);fuellen.t=setTimeout(fuellen,120)});
   // reinschweben: alles unterhalb des ersten Bildschirms kommt beim Scrollen von unten herein
   var teile=[].slice.call(document.querySelectorAll('.pr__kopf,.gr h3,.k'));
