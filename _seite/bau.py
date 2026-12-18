@@ -59,11 +59,10 @@ for pr in PROJEKTE:
         ('Website am Handy', 'handy', sorted(f for f in liste['aufnahmen'] if f.startswith('handy')), 'aufnahmen', 6),
         ('Fotos der Website', 'foto', sorted(liste['bilder']), 'bilder', 4),
     ]
+    if (ordner / 'werkzeuge').is_dir():
+        gruppen.insert(2, ('Werkzeuge', 'rechner', sorted(f.name for f in (ordner / 'werkzeuge').glob('werkzeug-*.jpg')), 'werkzeuge', 3))
     if eigene:
         gruppen.append(('Eigene Fotos von The Cat & Gun', 'foto', [f.name for f in eigene], '../_cg-eigene', 4))
-    if (ordner / 'navy').is_dir():
-        navy = sorted((f.name for f in (ordner / 'navy').glob('navy-*.jpg')), key=lambda f: (not f.startswith('navy-rechner'), '-start-' not in f, f))
-        gruppen.append(('In Navy für Social Media', 'foto', navy, 'navy', 4))
     # ZIP je Projekt
     zp = W / '_zip' / f"{pr['id']}.zip"
     zp.parent.mkdir(exist_ok=True)
