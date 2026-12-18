@@ -71,7 +71,7 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
 /* Grossansicht */
 .gross{position:fixed;inset:0;z-index:20;background:rgba(9,10,17,.96);display:none;grid-template-rows:1fr auto;padding:clamp(12px,2vw,28px)}
 .gross.auf{display:grid}
-.gross figure{display:grid;place-items:center;min-height:0}
+.gross figure{display:grid;place-items:center;min-height:0;min-width:0;margin:0;overflow:hidden}
 .gross img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
 .gross__leiste{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;flex-wrap:wrap}
 .gross__leiste .rechts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -144,7 +144,11 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
   // Grossansicht
   var g=document.querySelector('.gross'),bild=g.querySelector('img'),info=g.querySelector('[data-info]'),laden=g.querySelector('[data-laden]');
   var alle=[].slice.call(document.querySelectorAll('.k')),pos=0;
-  function zeige(i){pos=(i+alle.length)%alle.length;var a=alle[pos];bild.src=a.getAttribute('href');laden.href=a.getAttribute('href');laden.setAttribute('download',a.dataset.name);
+  function masz(){var a=alle[pos];if(!a)return;var f=g.querySelector('figure').getBoundingClientRect(),w=+a.dataset.w,h=+a.dataset.h,k=Math.min(f.width/w,f.height/h,1);bild.style.width=Math.round(w*k)+'px';bild.style.height=Math.round(h*k)+'px'}
+  addEventListener('resize',function(){if(g.classList.contains('auf'))masz()});
+  function vorladen(i){var x=alle[(i+alle.length)%alle.length];if(x&&!x.dataset.geladen){x.dataset.geladen=1;var v=new Image();v.decoding='async';v.src=x.getAttribute('href')}}
+  function zeige(i){pos=(i+alle.length)%alle.length;var a=alle[pos],klein=a.querySelector('img'),gross=a.getAttribute('href');
+    g.classList.add('auf');masz();bild.src=klein.currentSrc||klein.src;var v=new Image();v.onload=function(){if(alle[pos]===a)bild.src=gross};v.src=gross;a.dataset.geladen=1;vorladen(pos+1);vorladen(pos-1);laden.href=a.getAttribute('href');laden.setAttribute('download',a.dataset.name);
     var pr=a.closest('.pr').querySelector('h2').textContent;info.textContent=pr+' · '+a.dataset.name+' · '+a.dataset.w+' × '+a.dataset.h+' px';g.classList.add('auf');document.body.style.overflow='hidden'}
   function zu(){g.classList.remove('auf');document.body.style.overflow='';bild.removeAttribute('src')}
   alle.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();zeige(i)})});
