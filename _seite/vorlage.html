@@ -146,8 +146,8 @@ footer .innen{display:flex;justify-content:space-between;gap:20px;border-top:1px
   var alle=[].slice.call(document.querySelectorAll('.k')),pos=0;
   function masz(){var a=alle[pos];if(!a)return;var f=g.querySelector('figure').getBoundingClientRect(),w=+a.dataset.w,h=+a.dataset.h,k=Math.min(f.width/w,f.height/h,1);bild.style.width=Math.round(w*k)+'px';bild.style.height=Math.round(h*k)+'px'}
   addEventListener('resize',function(){if(g.classList.contains('auf'))masz()});
-  function vorladen(i){var x=alle[(i+alle.length)%alle.length];if(x&&!x.dataset.geladen){x.dataset.geladen=1;var v=new Image();v.decoding='async';v.src=x.getAttribute('href')}}
-  function zeige(i){pos=(i+alle.length)%alle.length;var a=alle[pos],klein=a.querySelector('img'),gross=a.getAttribute('href');
+  function vorladen(i){var x=alle[(i+alle.length)%alle.length];if(x&&!x.dataset.geladen){x.dataset.geladen=1;var v=new Image();v.decoding='async';v.src=x.dataset.ansicht||x.getAttribute('href')}}
+  function zeige(i){pos=(i+alle.length)%alle.length;var a=alle[pos],klein=a.querySelector('img'),gross=a.dataset.ansicht||a.getAttribute('href');
     g.classList.add('auf');masz();bild.src=klein.currentSrc||klein.src;var v=new Image();v.onload=function(){if(alle[pos]===a)bild.src=gross};v.src=gross;a.dataset.geladen=1;vorladen(pos+1);vorladen(pos-1);laden.href=a.getAttribute('href');laden.setAttribute('download',a.dataset.name);
     var pr=a.closest('.pr').querySelector('h2').textContent;info.textContent=pr+' · '+a.dataset.name+' · '+a.dataset.w+' × '+a.dataset.h+' px';g.classList.add('auf');document.body.style.overflow='hidden'}
   function zu(){g.classList.remove('auf');document.body.style.overflow='';bild.removeAttribute('src')}
