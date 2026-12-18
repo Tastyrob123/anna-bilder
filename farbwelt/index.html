@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Farbwelt · Tasty Studios</title>
+<style>
+@font-face{font-family:'Antonio';src:url(../_seite/Antonio-normal-100_700.woff2) format('woff2');font-weight:100 700;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(../_seite/InstrumentSans-normal-400_600.woff2) format('woff2');font-weight:400 600;font-display:block}
+@font-face{font-family:'DM Mono';src:url(../_seite/DMMono-normal-400.woff2) format('woff2');font-weight:400;font-display:block}
+:root{--navy:#1f213b;--olive:#63512F;--tablea:#4D230D;--papier:#f5eee6;--tinte:#111421;--leise:#6b6a73}
+*{box-sizing:border-box}
+html,body{margin:0;background:#d9d4cc}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--tinte);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:420mm 297mm;margin:0}
+.blatt{width:420mm;height:297mm;margin:0 auto 24px;background:var(--papier);padding:16mm 18mm 14mm;display:grid;grid-template-rows:auto 1fr auto;gap:9mm;overflow:hidden;position:relative}
+@media print{html,body{background:var(--papier)}.blatt{margin:0;page-break-after:always;break-after:page}}
+.kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:20mm}
+.mono{font-family:'DM Mono',ui-monospace,monospace;font-size:10pt;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:'Antonio',sans-serif;font-weight:600;font-size:64pt;line-height:.95;letter-spacing:.005em;text-transform:uppercase;margin:3mm 0 0;color:var(--navy)}
+.kopf p{max-width:150mm;font-size:13pt;line-height:1.5;margin:0;color:#2a2b36}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;min-height:0}
+.sp{display:grid;grid-template-rows:auto auto 1fr;gap:5mm;min-height:0}
+.feld{border-radius:7mm;color:#fff;padding:9mm 9mm 8mm;height:98mm;display:flex;flex-direction:column;justify-content:space-between}
+.feld .name{font-family:'Antonio',sans-serif;font-weight:500;font-size:40pt;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.feld .zeile{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.feld .mono{opacity:.85}
+.navy{background:var(--navy)}.olive{background:var(--olive)}.tablea{background:var(--tablea)}
+.wo{font-size:12pt;line-height:1.45;margin:0}
+.wo b{font-weight:600}
+.reihe{display:flex;gap:3mm;margin-top:3mm}
+.reihe span{flex:1;border-radius:3mm;height:15mm;padding:2.4mm 3mm;display:flex;flex-direction:column;justify-content:flex-end;font-family:'DM Mono',monospace;font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;box-shadow:inset 0 0 0 .3mm rgba(17,20,33,.12)}
+.hell{color:var(--tinte)}.dunkel{color:#fff}
+.bild{border-radius:5mm;overflow:hidden;min-height:0;background:#111;align-self:start}
+.bild img{display:block;width:100%;height:auto}
+.fuss{display:flex;justify-content:space-between;color:var(--leise)}
+.band{display:grid;grid-template-columns:repeat(3,1fr);height:6mm;border-radius:3mm;overflow:hidden;position:absolute;left:18mm;right:18mm;bottom:24mm}
+/* Blatt 2 */
+.feed{display:grid;grid-template-columns:repeat(5,1fr);gap:5mm;min-height:0;align-content:center}
+.post{aspect-ratio:4/5;border-radius:4mm;display:grid;place-items:center;padding:5mm 4mm}
+.post img{width:100%;height:auto;border-radius:2mm;display:block}
+.zwei{display:grid;grid-template-columns:1fr 172mm;gap:20mm;min-height:0}
+.zwei .text{display:flex;flex-direction:column;gap:6mm;font-size:13pt;line-height:1.5}
+.zwei .text p{margin:0}
+.leg{display:grid;gap:3mm;margin-top:2mm}
+.leg div{display:flex;align-items:center;gap:4mm}
+.leg i{width:10mm;height:10mm;border-radius:2mm;display:block}
+</style>
+</head>
+<body>
+
+<section class="blatt">
+  <header class="kopf">
+    <div><span class="mono">Tasty Studios · Farbwelt</span><h1>Navy, Olive, Tablea</h1></div>
+    <p>Jede der drei Seiten hat eine dunkle Grundfarbe. Die Agentur-Seite ist Navy, das TIDE Boutique Hotel Olive, das KINILAW Restaurant Tablea. Dazu gehört je eine helle Fläche und eine Begleitfarbe aus dem eigenen Markenbuch.</p>
+  </header>
+  <div class="drei">
+    <div class="sp">
+      <div class="feld navy"><span class="mono">Tasty Studios</span><div class="zeile"><span class="name">Navy</span><span class="mono">#1F213B</span></div></div>
+      <div>
+        <p class="wo"><b>Agentur-Seite, Instagram und LinkedIn.</b> Startseite mit «Ihr Haus» für Hotels, «Maloja» für Restaurants.</p>
+        <div class="reihe"><span class="dunkel" style="background:#111421">Nacht<br>#111421</span><span class="hell" style="background:#ebdbce">Creme<br>#EBDBCE</span><span class="hell" style="background:#9e947f">Taupe<br>#9E947F</span></div>
+      </div>
+      <div class="bild"><img src="bild/navy-agentur.jpg" alt=""></div>
+    </div>
+    <div class="sp">
+      <div class="feld olive"><span class="mono">TIDE Boutique Hotel · Hamburg</span><div class="zeile"><span class="name">Olive</span><span class="mono">#63512F</span></div></div>
+      <div>
+        <p class="wo"><b>Website und Werkzeuge von TIDE.</b> Auf der Agentur-Seite unter «Werkzeuge» als Beispiel für ein Hotel.</p>
+        <div class="reihe"><span class="dunkel" style="background:#25210f">Kiefer<br>#25210F</span><span class="hell" style="background:#F7EEE0">Kalk<br>#F7EEE0</span><span class="dunkel" style="background:#948055">Olivenholz<br>#948055</span></div>
+      </div>
+      <div class="bild"><img src="bild/olive-tide.jpg" alt=""></div>
+    </div>
+    <div class="sp">
+      <div class="feld tablea"><span class="mono">KINILAW Restaurant · Siargao, Hamburg</span><div class="zeile"><span class="name">Tablea</span><span class="mono">#4D230D</span></div></div>
+      <div>
+        <p class="wo"><b>Website und Werkzeuge von KINILAW.</b> Auf der Agentur-Seite unter «Werkzeuge» als Beispiel für ein Restaurant.</p>
+        <div class="reihe"><span class="dunkel" style="background:#2A1206">Dunkel<br>#2A1206</span><span class="hell" style="background:#F9F4EA">Kokos<br>#F9F4EA</span><span class="dunkel" style="background:#8a5a3b">Kokosschale<br>#8A5A3B</span></div>
+      </div>
+      <div class="bild"><img src="bild/tablea-kinilaw.jpg" alt=""></div>
+    </div>
+  </div>
+  <footer class="fuss"><span class="mono">Farbwerte aus den Markenbüchern der drei Seiten</span><span class="mono">Stand 18.12.2026 · 1 / 2</span></footer>
+</section>
+
+<section class="blatt">
+  <header class="kopf">
+    <div><span class="mono">Tasty Studios · Farbwelt</span><h1>Im Feed nebeneinander</h1></div>
+    <p>Beispiel für ein Raster mit zehn Beiträgen im Hochformat 4:5. Navy für die Agentur, Olive für das Hotel, Tablea für das Restaurant. Die Farben wechseln sich ab, jede Kachel zeigt eine Aufnahme der passenden Website.</p>
+  </header>
+  <div class="feed">
+      <div class="post navy"><img src="bild/feed-1.jpg" alt=""></div>
+      <div class="post olive"><img src="bild/feed-4.jpg" alt=""></div>
+      <div class="post tablea"><img src="bild/feed-7.jpg" alt=""></div>
+      <div class="post navy"><img src="bild/feed-2.jpg" alt=""></div>
+      <div class="post olive"><img src="bild/feed-5.jpg" alt=""></div>
+      <div class="post tablea"><img src="bild/feed-8.jpg" alt=""></div>
+      <div class="post navy"><img src="bild/feed-3.jpg" alt=""></div>
+      <div class="post olive"><img src="bild/feed-6.jpg" alt=""></div>
+      <div class="post tablea"><img src="bild/feed-9.jpg" alt=""></div>
+      <div class="post navy"><img src="bild/feed-10.jpg" alt=""></div>
+  </div>
+  <footer class="fuss"><span class="mono">Beispielraster · Bilder aus der Bildübersicht</span><span class="mono">Stand 18.12.2026 · 2 / 2</span></footer>
+</section>
+
+</body>
+</html>
